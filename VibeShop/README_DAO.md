@@ -18,13 +18,17 @@ VibeShop/src/main/java/util/
 
 ## Database connection
 
-`model.dao.DataSourceProvider` connects to:
+`model.dao.DataSourceProvider` connects to `jdbc:mysql://localhost:3306/vibeshop` by default.
+Credentials are not stored in the code. Set them before starting Tomcat, as environment
+variables or JVM system properties (for example in `bin/setenv.sh`):
 
 ```text
-jdbc:mysql://localhost:3306/vibeshop
-user: vibeshop_app
-password: VibeShopApp2026!
+VIBESHOP_DB_USER=vibeshop_app
+VIBESHOP_DB_PASSWORD=<your local password>
+VIBESHOP_DB_URL=jdbc:mysql://...   (optional, overrides the default URL)
 ```
+
+or `-Dvibeshop.db.user=...`, `-Dvibeshop.db.password=...`, `-Dvibeshop.db.url=...`.
 
 ## Required dependencies
 
