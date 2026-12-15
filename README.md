@@ -2,6 +2,33 @@
 
 # VibeShop — Turbo Layout
 
+> **In English.** One checkout for a concert ticket, the artist's record and the merch. No service we knew sold all three together, so we built one.
+
+| | |
+|---|---|
+| **Team** | Turbo Layout: Denis Komarov (idea, team lead), Ivan Perruolo, Giulio Alessandro Peluso |
+| **Context** | Web Software Technologies course, University of Salerno |
+| **Stack** | Java, Servlets and JSP on Tomcat 9 (`javax.servlet`), MySQL over JDBC, HTML and CSS |
+| **Roles** | Guest, registered customer, administrator |
+
+**Security in the code**
+
+- Every DAO uses `PreparedStatement`: no SQL is built by concatenating user input ([`model/dao`](VibeShop/src/main/java/model/dao)).
+- Passwords are hashed with bcrypt through jBCrypt ([`PasswordUtils`](VibeShop/src/main/java/util/PasswordUtils.java)).
+- Session and admin access are checked by servlet filters ([`AuthFilter`, `AdminFilter`](VibeShop/src/main/java/filter)).
+
+**Run locally**
+
+1. Install Tomcat 9 and MySQL 8.
+2. Import [`VibeShop/db/VIBESHOP_FINAL.sql`](VibeShop/db/VIBESHOP_FINAL.sql). It creates the `vibeshop` database.
+3. Create a MySQL user for the app and set its credentials in [`DataSourceProvider`](VibeShop/src/main/java/model/dao/DataSourceProvider.java).
+4. The JDBC driver and jBCrypt are already in `WEB-INF/lib`. Deploy `VibeShop` to Tomcat and open the home page.
+
+The rest of this README is in Italian.
+
+---
+
+
 **VibeShop** è un progetto web sviluppato dal gruppo **Turbo Layout** per il corso di **Tecnologie Software per il Web** presso l'Università degli Studi di Salerno.
 
 Il sito nasce come piattaforma e-commerce dedicata al mondo della musica live. L'obiettivo principale è offrire agli utenti un ambiente semplice, moderno e intuitivo dove poter scoprire concerti, artisti e merchandising musicale.
