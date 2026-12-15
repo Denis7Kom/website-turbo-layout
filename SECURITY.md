@@ -55,3 +55,18 @@ Never commit or publish:
 - payment provider credentials;
 - database dumps;
 - private user data.
+
+## How this repository is checked
+
+| Check | What it does |
+|---|---|
+| CodeQL (default setup) | Static analysis of the Java and JavaScript code on every PR and weekly |
+| Dependency review | Blocks a PR that adds a dependency with a high or critical advisory |
+| Dependabot | Security updates, plus weekly updates for GitHub Actions |
+| Secret scanning + push protection | Blocks commits that contain known credential formats |
+
+Database credentials come from the `VIBESHOP_DB_USER` and `VIBESHOP_DB_PASSWORD`
+environment variables and are never stored in the repository.
+
+The jars in `VibeShop/src/main/webapp/WEB-INF/lib` (MySQL Connector/J, jBCrypt) are not
+tracked by Dependabot. Check them against the GitHub Advisory Database when you update them.
